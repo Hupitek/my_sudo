@@ -12,6 +12,7 @@
 #include "struct_my_sudo.h"
 #include "../../lib/my/include/my.h"
 
+static
 int get_pass(my_sudo_t *my_sudo)
 {
     char buff[256] = {0};

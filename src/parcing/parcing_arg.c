@@ -16,13 +16,19 @@ int check_flag(char *arg, my_sudo_t *my_sudo)
 {
     if (strlen(arg) > 2 || strlen(arg) == 1)
         return ERROR_EXIT;
-    if (arg[1] == 'h')
+    if (arg[1] == 'h') {
         my_sudo->flag = H_FLAG;
-    if (arg[1] == 'u')
+        return SUCCESS_EXIT;
+    }
+    if (arg[1] == 'u') {
         my_sudo->flag = U_FLAG;
-    if (arg[1] == 'g')
+        return SUCCESS_EXIT;
+    }
+    if (arg[1] == 'g') {
         my_sudo->flag = G_FLAG;
-    return SUCCESS_EXIT;
+        return SUCCESS_EXIT;
+    }
+    return ERROR_EXIT;
 }
 
 int parcing_arg(int ac, char **av, my_sudo_t *my_sudo)

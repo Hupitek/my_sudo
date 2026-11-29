@@ -29,12 +29,31 @@ SRC 	=	src/my_sudo.c	\
 			src/flag/h_flag.c	\
 			src/flag/u_flag.c	\
 			src/parcing/parcing_arg.c	\
+			src/main.c	\
+
+TEST_SRC	=	src/data/get_shadow_data.c	\
+				src/data/get_user.c	\
+				src/data/get_input_pwd.c	\
+				src/data/get_sudoers_data.c	\
+				src/free/free_my_sudo.c	\
+				src/action/compare_pwd.c	\
+				src/action/incorrect_pwd.c	\
+				src/action/hash_pwd.c	\
+				src/action/exec_command.c	\
+				src/action/exec_user_command.c	\
+				src/init/init_my_sudo.c	\
+				src/flag/no_flag.c	\
+				src/flag/h_flag.c	\
+				src/flag/u_flag.c	\
+				src/parcing/parcing_arg.c	\
 
 OBJ_DIR	=	obj
 
 OBJ	 = 	$(SRC:src/%.c=$(OBJ_DIR)/%.o)
 
 NAME	 = 	my_sudo
+
+TEST_NAME	=	unit_tests
 
 all: 	$(NAME)
 
@@ -66,6 +85,17 @@ fanalyzer: fclean $(OBJ)
 	make -C lib/my/
 	$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(GFLAGS)
 
+unit_tests: $(OBJ) $(NAME)
+	clang -o $(TEST_NAME) $(TEST_SRC) test/unit_test.c $(CFLAGS) $(LDFLAGS) --coverage -lcriterion
+
+tests_run: $(OBJ) $(NAME) unit_tests
+	./$(TEST_NAME)
+
+gcov:
+	make clean
+	make tests_run
+	gcovr --gcov-executable "llvm-cov gcov" --exclude tests/
+
 clean:
 	rm -rf $(OBJ_DIR)
 	make clean -C lib/my/
@@ -73,6 +103,8 @@ clean:
 fclean: clean
 	rm -rf $(NAME)
 	rm -rf ./$(NAME)
+	rm -f *.gcno
+	rm -f *.gcda
 	make fclean -C lib/my
 
 .NOTPARALLEL: re

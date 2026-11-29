@@ -12,10 +12,11 @@
 #include "struct_my_sudo.h"
 #include "../../lib/my/include/my.h"
 
+static
 int get_user_line(int *line, char **env)
 {
     for (; env[*line] != NULL; *line += 1) {
-        if (my_strstr(env[*line], "SUDO_USER=") != NULL)
+        if (my_strstr(env[*line], "USER=") != NULL)
             break;
     }
     if (env[*line] == NULL)

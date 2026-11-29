@@ -1,5 +1,7 @@
 *.o
 *.a
+*.gcno
+*.gcda
 my_sudo
 obj
 bootstrap

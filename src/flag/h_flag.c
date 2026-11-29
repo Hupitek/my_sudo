@@ -24,7 +24,7 @@ char *my_memset(char *buff)
     return buff;
 }
 
-int h_flag(int ac, char **av)
+int h_flag(void)
 {
     char buff[33] = {0};
     int fd = 0;
@@ -40,7 +40,5 @@ int h_flag(int ac, char **av)
         size = read(fd, buff, 32);
     }
     close(fd);
-    if (ac > 2 || strlen(av[1]) > 2)
-        return ERROR_EXIT;
     return SUCCESS_EXIT;
 }

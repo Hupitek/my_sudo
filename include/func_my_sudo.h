@@ -22,7 +22,8 @@ void init_my_sudo(my_sudo_t *my_sudo);
 int get_sudoers_data(my_sudo_t *my_sudo);
 int no_flag(int ac, char **av, my_sudo_t *my_sudo);
 int u_flag(int ac, char **av, my_sudo_t *my_sudo);
-int h_flag(int ac, char **av);
+int h_flag(void);
 int parcing_arg(int ac, char **av, my_sudo_t *my_sudo);
+int my_sudo_func(my_sudo_t *my_sudo, int ac, char **av, char **env);
 
 #endif /* !FUNC_MY_SUDO_H_ */

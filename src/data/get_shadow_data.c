@@ -85,6 +85,7 @@ int get_user_info(my_sudo_t *my_sudo, char *buff)
     return SUCCESS_EXIT;
 }
 
+static
 int fill_buff(char *buff, struct stat *sarg)
 {
     int fd = 0;
