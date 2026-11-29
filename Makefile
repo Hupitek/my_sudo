@@ -31,7 +31,8 @@ SRC 	=	src/my_sudo.c	\
 			src/parcing/parcing_arg.c	\
 			src/main.c	\
 
-TEST_SRC	=	src/data/get_shadow_data.c	\
+TEST_SRC	=	src/my_sudo.c	\
+				src/data/get_shadow_data.c	\
 				src/data/get_user.c	\
 				src/data/get_input_pwd.c	\
 				src/data/get_sudoers_data.c	\
@@ -85,16 +86,15 @@ fanalyzer: fclean $(OBJ)
 	make -C lib/my/
 	$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(GFLAGS)
 
+.NOTPARALLEL: unit_tests
+unit_tests: CC = gcc
 unit_tests: $(OBJ) $(NAME)
-	clang -o $(TEST_NAME) $(TEST_SRC) test/unit_test.c $(CFLAGS) $(LDFLAGS) --coverage -lcriterion
+	$(CC) -o $(TEST_NAME) $(TEST_SRC) test/unit_test.c $(CFLAGS) $(LDFLAGS) $(LDLIBS) --coverage -lcriterion
 
+.NOTPARALLEL: tests_run
+tests_run: CC = gcc
 tests_run: $(OBJ) $(NAME) unit_tests
 	./$(TEST_NAME)
-
-gcov:
-	make clean
-	make tests_run
-	gcovr --gcov-executable "llvm-cov gcov" --exclude tests/
 
 clean:
 	rm -rf $(OBJ_DIR)
