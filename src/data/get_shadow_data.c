@@ -72,6 +72,9 @@ int get_user_info(my_sudo_t *my_sudo, char *buff)
     int i = 0;
 
     if (line == NULL) {
+        my_putstr_error("sudo: user '");
+        my_putstr_error(my_sudo->user);
+        my_putstr_error("' not found\n");
         return ERROR_EXIT;
     }
     for (; line[i] != ':'; i++);
