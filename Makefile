@@ -105,6 +105,7 @@ fclean: clean
 	rm -rf ./$(NAME)
 	rm -f *.gcno
 	rm -f *.gcda
+	rm -f $(TEST_NAME)
 	make fclean -C lib/my
 
 .NOTPARALLEL: re

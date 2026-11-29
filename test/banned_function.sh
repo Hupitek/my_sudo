@@ -22,9 +22,18 @@ grep -R 'getpass' . --include="*.c" --exclude-dir="bootstrap" --exclude-dir="tes
 grep -R 'getlogin' . --include="*.c" --exclude-dir="bootstrap" --exclude-dir="test_perso">> res
 grep -R 'cuserid' . --include="*.c" --exclude-dir="bootstrap" --exclude-dir="test_perso">> res
 
+
 remove_file() {
     rm -f res
 }
+
+# tab_banned_function=("getpw" "getsp" "getgr" "fork" "clone" "openat" "getpass" "getlogin" "cuserid")            
+
+# grep -R 'system' . --include="*.c" --exclude-dir="bootstrap" --exclude-dir="test_perso"> res
+# for function in ${tab_banned_function[@]}
+#     do
+#         grep -R function . --include="*.c" --exclude-dir="bootstrap" --exclude-dir="test_perso">> res
+#     done
 
 if [ -s res ]
 then
