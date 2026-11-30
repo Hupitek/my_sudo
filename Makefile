@@ -15,7 +15,6 @@ LDLIBS   = 	-lmy -lcrypt
 
 SRC 	=	src/my_sudo.c	\
 			src/data/get_shadow_data.c	\
-			src/data/get_user.c	\
 			src/data/get_input_pwd.c	\
 			src/data/get_sudoers_data.c	\
 			src/free/free_my_sudo.c	\
@@ -33,7 +32,6 @@ SRC 	=	src/my_sudo.c	\
 
 TEST_SRC	=	src/my_sudo.c	\
 				src/data/get_shadow_data.c	\
-				src/data/get_user.c	\
 				src/data/get_input_pwd.c	\
 				src/data/get_sudoers_data.c	\
 				src/free/free_my_sudo.c	\
@@ -86,6 +84,11 @@ fanalyzer: fclean $(OBJ)
 	make -C lib/my/
 	$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(GFLAGS)
 
+.NOTPARALLEL: sudo
+sudo:	re
+	sudo chown root my_sudo
+	sudo chmod +s my_sudo
+
 .NOTPARALLEL: unit_tests
 unit_tests: CC = gcc
 unit_tests: $(OBJ) $(NAME)
@@ -111,4 +114,4 @@ fclean: clean
 .NOTPARALLEL: re
 re: 	fclean all
 
-.PHONY: all debug codingstyle clean fclean re
+.PHONY: all debug codingstyle clean fclean re sudo

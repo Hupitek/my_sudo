@@ -18,6 +18,4 @@ void free_my_sudo(my_sudo_t *my_sudo)
         free(my_sudo->pwd_user);
     if (my_sudo->salt)
         free(my_sudo->salt);
-    if (my_sudo->user)
-        free(my_sudo->user);
 }

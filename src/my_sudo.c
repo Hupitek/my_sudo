@@ -6,6 +6,7 @@
 */
 
 #include <stdio.h>
+#include <stdlib.h>
 #include "return_macro.h"
 #include "struct_my_sudo.h"
 #include "func_my_sudo.h"
@@ -16,7 +17,7 @@ flag_t const tab[] = {
     {&u_flag, U_FLAG}
 };
 
-int my_sudo_func(my_sudo_t *my_sudo, int ac, char **av, char **env)
+int my_sudo_func(my_sudo_t *my_sudo, int ac, char **av)
 {
     if (parcing_arg(ac, av, my_sudo) == ERROR_EXIT) {
         h_flag();
@@ -25,7 +26,8 @@ int my_sudo_func(my_sudo_t *my_sudo, int ac, char **av, char **env)
     if (my_sudo->flag == H_FLAG)
         return h_flag();
     if (my_sudo->flag == NO_FLAG) {
-        if (get_user(env, my_sudo) == ERROR_EXIT)
+        my_sudo->user = getenv("USER");
+        if (my_sudo->user == NULL)
             return ERROR_EXIT;
     }
     if (tab[my_sudo->flag].func(ac, av, my_sudo) == ERROR_EXIT)
