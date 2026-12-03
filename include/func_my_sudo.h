@@ -11,6 +11,7 @@
 
 int get_shadow_data(my_sudo_t *my_sudo);
 int get_pwd_input(my_sudo_t *my_sudo);
+int get_user(my_sudo_t *my_sudo, int uid);
 void free_my_sudo(my_sudo_t *my_sudo);
 int compare_pwd(char *mdp, char *mdp_compare);
 int incorrect_pwd(my_sudo_t *my_sudo);
@@ -23,7 +24,7 @@ int get_group_data(int ac, char **av);
 int no_flag(int ac, char **av, my_sudo_t *my_sudo);
 int u_flag(int ac, char **av, my_sudo_t *my_sudo);
 int g_flag(int ac, char **av, my_sudo_t *my_sudo);
-int h_flag(void);
+int h_flag(int output);
 int parcing_arg(int ac, char **av, my_sudo_t *my_sudo);
 int my_sudo_func(my_sudo_t *my_sudo, int ac, char **av);
 

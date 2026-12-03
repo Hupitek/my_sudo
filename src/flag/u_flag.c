@@ -28,7 +28,7 @@ static
 int set_user(int ac, char **av, my_sudo_t *my_sudo)
 {
     if (ac <= 3) {
-        h_flag();
+        h_flag(1);
         return ERROR_EXIT;
     }
     my_sudo->user = malloc(sizeof(char) * (strlen(av[2]) + 1));

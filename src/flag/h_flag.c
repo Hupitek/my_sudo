@@ -24,7 +24,7 @@ char *my_memset(char *buff)
     return buff;
 }
 
-int h_flag(void)
+int h_flag(int output)
 {
     char buff[33] = {0};
     int fd = 0;
@@ -35,7 +35,10 @@ int h_flag(void)
         return ERROR_EXIT;
     size = read(fd, buff, 32);
     while (size > 0) {
-        my_putstr(buff);
+        if (output == 0)
+            my_putstr(buff);
+        else
+            my_putstr_error(buff);
         my_memset(buff);
         size = read(fd, buff, 32);
     }

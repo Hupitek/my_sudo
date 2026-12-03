@@ -30,7 +30,7 @@ int set_group(char **av, char *buff)
     line += my_strcharlen(line, ':') + 1;
     gid = (gid_t)my_getnbr(line);
     if (setgid(gid) != 0) {
-        h_flag();
+        h_flag(1);
         return ERROR_EXIT;
     }
     return SUCCESS_EXIT;
@@ -53,7 +53,7 @@ int get_group_data(int ac, char **av)
     int size = 0;
 
     if (ac < 4) {
-        h_flag();
+        h_flag(1);
         return ERROR_EXIT;
     }
     buff = init_buff(buff, &size);
