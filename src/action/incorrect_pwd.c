@@ -15,7 +15,6 @@
 int incorrect_pwd(my_sudo_t *my_sudo)
 {
     for (int i = 0; i < 2; i++) {
-        sleep(2);
         printf("my_sudo: Authentication failed, try again.\n");
         free(my_sudo->pwd_input);
         get_pwd_input(my_sudo);

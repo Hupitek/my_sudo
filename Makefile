@@ -17,16 +17,18 @@ SRC 	=	src/my_sudo.c	\
 			src/data/get_shadow_data.c	\
 			src/data/get_input_pwd.c	\
 			src/data/get_sudoers_data.c	\
+			src/data/get_group_data.c	\
 			src/free/free_my_sudo.c	\
 			src/action/compare_pwd.c	\
 			src/action/incorrect_pwd.c	\
 			src/action/hash_pwd.c	\
 			src/action/exec_command.c	\
-			src/action/exec_user_command.c	\
+			src/action/exec_flag_command.c	\
 			src/init/init_my_sudo.c	\
 			src/flag/no_flag.c	\
 			src/flag/h_flag.c	\
 			src/flag/u_flag.c	\
+			src/flag/g_flag.c	\
 			src/parcing/parcing_arg.c	\
 			src/main.c	\
 
@@ -34,6 +36,7 @@ TEST_SRC	=	src/my_sudo.c	\
 				src/data/get_shadow_data.c	\
 				src/data/get_input_pwd.c	\
 				src/data/get_sudoers_data.c	\
+				src/data/get_group_data.c	\
 				src/free/free_my_sudo.c	\
 				src/action/compare_pwd.c	\
 				src/action/incorrect_pwd.c	\
@@ -44,6 +47,7 @@ TEST_SRC	=	src/my_sudo.c	\
 				src/flag/no_flag.c	\
 				src/flag/h_flag.c	\
 				src/flag/u_flag.c	\
+				src/flag/g_flag.c	\
 				src/parcing/parcing_arg.c	\
 
 OBJ_DIR	=	obj
@@ -85,7 +89,7 @@ fanalyzer: fclean $(OBJ)
 	$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(GFLAGS)
 
 .NOTPARALLEL: sudo
-sudo:	re
+sudo:	$(NAME)
 	sudo chown root my_sudo
 	sudo chmod +s my_sudo
 

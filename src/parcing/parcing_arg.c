@@ -10,6 +10,7 @@
 #include "return_macro.h"
 #include "struct_my_sudo.h"
 #include "struct_flag.h"
+#include "../../lib/my/include/my.h"
 
 static
 int check_flag(char *arg, my_sudo_t *my_sudo)
@@ -28,6 +29,7 @@ int check_flag(char *arg, my_sudo_t *my_sudo)
         my_sudo->flag = G_FLAG;
         return SUCCESS_EXIT;
     }
+    my_putstr_error("invalid option provided\n");
     return ERROR_EXIT;
 }
 

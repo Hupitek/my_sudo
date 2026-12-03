@@ -10,5 +10,6 @@
     #define ETC_SHADOW_PATH "/etc/shadow"
     #define ETC_SUDOERS_PATH "/etc/sudoers"
     #define H_FLAG_TXT "src/h_flag.txt"
+    #define ETC_GROUP_PATH "/etc/group"
 
 #endif /* !MACRO_H_ */

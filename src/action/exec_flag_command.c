@@ -19,7 +19,7 @@ void display_command_error(char **arg)
     my_putstr_error("': command not found\n");
 }
 
-int exec_user_command(int ac, char **av)
+int exec_flag_command(int ac, char **av)
 {
     char **arg = NULL;
     int indice = 0;

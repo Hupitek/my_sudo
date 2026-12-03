@@ -27,8 +27,10 @@ void display_perm_error(char **av)
 static
 int set_user(int ac, char **av, my_sudo_t *my_sudo)
 {
-    if (ac <= 3)
+    if (ac <= 3) {
+        h_flag();
         return ERROR_EXIT;
+    }
     my_sudo->user = malloc(sizeof(char) * (strlen(av[2]) + 1));
     for (int i = 0; av[2][i] != '\0'; i++)
         my_sudo->user[i] = av[2][i];
@@ -54,7 +56,7 @@ int u_flag(int ac, char **av, my_sudo_t *my_sudo)
         if (incorrect_pwd(my_sudo) == ERROR_EXIT)
             return ERROR_EXIT;
     }
-    if (exec_command(ac, av) == ERROR_EXIT)
+    if (exec_flag_command(ac, av) == ERROR_EXIT)
         return ERROR_EXIT;
     return SUCCESS_EXIT;
 }

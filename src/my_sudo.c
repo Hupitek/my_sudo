@@ -14,7 +14,8 @@
 
 flag_t const tab[] = {
     {&no_flag, NO_FLAG},
-    {&u_flag, U_FLAG}
+    {&u_flag, U_FLAG},
+    {&g_flag, G_FLAG}
 };
 
 int my_sudo_func(my_sudo_t *my_sudo, int ac, char **av)
@@ -25,7 +26,7 @@ int my_sudo_func(my_sudo_t *my_sudo, int ac, char **av)
     }
     if (my_sudo->flag == H_FLAG)
         return h_flag();
-    if (my_sudo->flag == NO_FLAG) {
+    if (my_sudo->flag == NO_FLAG || my_sudo->flag == G_FLAG) {
         my_sudo->user = getenv("USER");
         if (my_sudo->user == NULL)
             return ERROR_EXIT;
