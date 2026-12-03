@@ -91,30 +91,39 @@ $(OBJ_DIR)/%.o: src/%.c
 .NOTPARALLEL: debug
 debug: CFLAGS += -g
 debug: fclean $(OBJ)
-	@make --no-print-directory -C lib/my/
-	@$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(GFLAGS)
 	@echo "${BLUE}=========================${NC}"
 	@echo "${CYAN}  Compilation complete   ${NC}"
 	@echo "${BLUE}=========================${NC}"
+	@make --no-print-directory -C lib/my/
+	@echo "${BLUE}=========================${NC}"
+	@echo "${CYAN}      Lib complete       ${NC}"
+	@echo "${BLUE}=========================${NC}"
+	@$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(GFLAGS)
 
 .NOTPARALLEL: codingstyle
 codingstyle: CC = epiclang
 codingstyle: CFLAGS += -Wall -Wextra -Werror
 codingstyle: fclean $(OBJ)
-	@make --no-print-directory -C lib/my/
-	@$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(GFLAGS)
 	@echo "${BLUE}=========================${NC}"
 	@echo "${CYAN}  Compilation complete   ${NC}"
 	@echo "${BLUE}=========================${NC}"
+	@make --no-print-directory -C lib/my/
+	@echo "${BLUE}=========================${NC}"
+	@echo "${CYAN}      Lib complete       ${NC}"
+	@echo "${BLUE}=========================${NC}"
+	@$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(GFLAGS)
 
 .NOTPARALLEL: fanalyzer
 fanalyzer: CC = gcc -fanalyzer
 fanalyzer: fclean $(OBJ)
-	@make --no-print-directory -C lib/my/
-	@$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(GFLAGS)
 	@echo "${BLUE}=========================${NC}"
 	@echo "${CYAN}  Compilation complete   ${NC}"
 	@echo "${BLUE}=========================${NC}"
+	@make --no-print-directory -C lib/my/
+	@echo "${BLUE}=========================${NC}"
+	@echo "${CYAN}      Lib complete       ${NC}"
+	@echo "${BLUE}=========================${NC}"
+	@$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(GFLAGS)
 
 .NOTPARALLEL: sudo
 sudo:	$(NAME)

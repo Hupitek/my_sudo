@@ -61,7 +61,9 @@ SRC	=	my_compute_power_rec.c		\
 		my_putstr_error.c	\
 		my_strcharlen.c	\
 
-OBJ	=	$(SRC:.c=.o)
+OBJ_DIR	=	obj
+
+OBJ	 = 	$(SRC:.c=.o)
 
 CFLAGS	=	-Iinclude/
 
@@ -69,27 +71,42 @@ NAME	=	libmy.a
 
 H_NAME	=	my.h
 
+RED	=	\033[0;31m
+
+GREEN =	\033[1;32m
+
+CYAN	=	\033[1;36m
+
+BLUE	=	\033[0;34m
+
+WHITE	=	\033[0;37m
+
+NC	=	\033[0m
+
 all:	$(NAME)
 
 $(NAME):	$(OBJ)
-	ar cr $(NAME) $(OBJ)
+	@ar cr $(NAME) $(OBJ)
+
+.c.o: 
+	@$(CC) $(CFLAGS) -c $< -o $@ && echo "${CYAN}[ OK ]${WHITE} $< ${NC}" || echo "${RED}[ KO ]${WHITE} $< ${NC}"
 
 .NOTPARALLEL: debug
 debug: CFLAGS += -g
 debug: fclean $(OBJ)
-	ar cr $(NAME) $(OBJ)
+	@ar cr $(NAME) $(OBJ)
 
 .NOTPARALLEL: codingstyle
 codingstyle: CC = epiclang
 codingstyle: CFLAGS += -Wall -Wextra
 codingstyle: fclean $(OBJ)
-	ar cr $(NAME) $(OBJ)
+	@ar cr $(NAME) $(OBJ)
 
 clean:
-	rm -f $(OBJ)
+	@rm -f *.o
 
 fclean:	clean
-	rm -f $(NAME)
+	@rm -f $(NAME)
 
 .NOTPARALLEL: re
 re:	fclean all
