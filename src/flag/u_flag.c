@@ -44,11 +44,11 @@ int set_id(my_sudo_t *my_sudo)
 {
     if (setgroups(0, NULL) < 0)
         return ERROR_EXIT;
-    if (setregid(0, 0) < 0)
+    if (setgid(0) < 0)
         return ERROR_EXIT;
     if (setuid(my_sudo->id_user) < 0)
         return ERROR_EXIT;
-    if (setreuid(0, 0) < 0)
+    if (seteuid(0) < 0)
         return ERROR_EXIT;
     return SUCCESS_EXIT;
 }

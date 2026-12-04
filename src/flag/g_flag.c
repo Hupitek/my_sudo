@@ -29,7 +29,9 @@ int set_id(void)
 {
     if (setgroups(0, NULL) < 0)
         return ERROR_EXIT;
-    if (setreuid(0, 0) < 0)
+    if (setuid(0) < 0)
+        return ERROR_EXIT;
+    if (seteuid(0) < 0)
         return ERROR_EXIT;
     return SUCCESS_EXIT;
 }
