@@ -12,6 +12,7 @@
 int get_shadow_data(my_sudo_t *my_sudo);
 int get_pwd_input(my_sudo_t *my_sudo);
 int get_user(my_sudo_t *my_sudo, int uid);
+int get_id_user(my_sudo_t *my_sudo);
 void free_my_sudo(my_sudo_t *my_sudo);
 int compare_pwd(char *mdp, char *mdp_compare);
 int incorrect_pwd(my_sudo_t *my_sudo);

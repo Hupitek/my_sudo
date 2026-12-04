@@ -5,7 +5,7 @@
 ## Makefile
 ##
 
-CC	=	clang
+CC	=	gcc -g
 
 SRC	=	my_compute_power_rec.c		\
 		my_compute_square_root.c	\

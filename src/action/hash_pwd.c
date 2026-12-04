@@ -26,5 +26,6 @@ int hash_pwd(my_sudo_t *my_sudo)
     my_strcat(setting, my_sudo->salt);
     my_sudo->pwd_input_hash = crypt(my_sudo->pwd_input, setting);
     my_sudo->pwd_input_hash += len_hash_algo + len_salt;
+    free(setting);
     return SUCCESS_EXIT;
 }

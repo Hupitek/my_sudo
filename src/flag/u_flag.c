@@ -38,6 +38,28 @@ int set_user(int ac, char **av, my_sudo_t *my_sudo)
     return SUCCESS_EXIT;
 }
 
+static
+int set_id(my_sudo_t *my_sudo)
+{
+    if (setuid(my_sudo->id_user) < 0)
+        return ERROR_EXIT;
+    if (setgid(0) < 0)
+        return ERROR_EXIT;
+    if (seteuid(0) < 0)
+        return ERROR_EXIT;
+    return SUCCESS_EXIT;
+}
+
+static
+int exec_action(int ac, char **av, my_sudo_t *my_sudo)
+{
+    if (set_id(my_sudo) == ERROR_EXIT)
+        return ERROR_EXIT;
+    if (exec_flag_command(ac, av) == ERROR_EXIT)
+        return ERROR_EXIT;
+    return SUCCESS_EXIT;
+}
+
 int u_flag(int ac, char **av, my_sudo_t *my_sudo)
 {
     if (set_user(ac, av, my_sudo) == ERROR_EXIT)
@@ -56,7 +78,7 @@ int u_flag(int ac, char **av, my_sudo_t *my_sudo)
         if (incorrect_pwd(my_sudo) == ERROR_EXIT)
             return ERROR_EXIT;
     }
-    if (exec_flag_command(ac, av) == ERROR_EXIT)
+    if (exec_action(ac, av, my_sudo) == ERROR_EXIT)
         return ERROR_EXIT;
     return SUCCESS_EXIT;
 }

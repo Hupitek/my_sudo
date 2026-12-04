@@ -15,7 +15,7 @@
 int incorrect_pwd(my_sudo_t *my_sudo)
 {
     for (int i = 0; i < 2; i++) {
-        printf("my_sudo: Authentication failed, try again.\n");
+        fprintf(stderr, "my_sudo: Authentication failed, try again.\n");
         free(my_sudo->pwd_input);
         get_pwd_input(my_sudo);
         hash_pwd(my_sudo);
@@ -23,6 +23,6 @@ int incorrect_pwd(my_sudo_t *my_sudo)
             return SUCCESS_EXIT;
     }
     sleep(3);
-    printf("my_sudo: maximum 3 incorrect authentication attempts\n");
+    fprintf(stderr, "my_sudo: maximum 3 incorrect authentication attempts\n");
     return ERROR_EXIT;
 }

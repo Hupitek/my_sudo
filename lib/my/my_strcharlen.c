@@ -9,7 +9,7 @@ int my_strcharlen(char *str, char end)
 {
     int len = 0;
 
-    for (int i = 0; str[i] != end; i++)
+    for (int i = 0; str[i] != '\0' && str[i] != end ; i++)
         len++;
     return len;
 }

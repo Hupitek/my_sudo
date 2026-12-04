@@ -17,4 +17,5 @@ void init_my_sudo(my_sudo_t *my_sudo)
     my_sudo->pwd_user = NULL;
     my_sudo->salt = NULL;
     my_sudo->user = NULL;
+    my_sudo->id_user = 0;
 }

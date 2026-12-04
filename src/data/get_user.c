@@ -24,6 +24,7 @@ int fill_user(my_sudo_t *my_sudo, char *buff)
     if (my_sudo->user == NULL)
         return ERROR_EXIT;
     my_strncpy(my_sudo->user, buff, my_strcharlen(buff, ':'));
+    my_sudo->user[my_strcharlen(buff, ':')] = '\0';
     return SUCCESS_EXIT;
 }
 
@@ -63,12 +64,13 @@ int get_user(my_sudo_t *my_sudo, int uid)
     FILE *fp = fopen(ETC_PASSWD, "r");
     char *user_id = NULL;
 
-    if (fill_user_id(&user_id, uid) == ERROR_EXIT)
-        return ERROR_EXIT;
     if (!fp)
+        return ERROR_EXIT;
+    if (fill_user_id(&user_id, uid) == ERROR_EXIT)
         return ERROR_EXIT;
     if (fill_buff(fp, user_id, my_sudo) == ERROR_EXIT)
         return ERROR_EXIT;
+    fclose(fp);
     free(user_id);
     return SUCCESS_EXIT;
 }

@@ -23,6 +23,26 @@ void display_perm_error(char **av)
     my_putstr_error("Permission denied\n");
 }
 
+static
+int set_id(void)
+{
+    if (setuid(0) < 0)
+        return ERROR_EXIT;
+    if (seteuid(0) < 0)
+        return ERROR_EXIT;
+    return SUCCESS_EXIT;
+}
+
+static
+int exec_action(int ac, char **av)
+{
+    if (set_id() == ERROR_EXIT)
+        return ERROR_EXIT;
+    if (exec_flag_command(ac, av) == ERROR_EXIT)
+        return ERROR_EXIT;
+    return SUCCESS_EXIT;
+}
+
 int g_flag(int ac, char **av, my_sudo_t *my_sudo)
 {
     if (get_group_data(ac, av) == ERROR_EXIT) {
@@ -42,7 +62,7 @@ int g_flag(int ac, char **av, my_sudo_t *my_sudo)
         if (incorrect_pwd(my_sudo) == ERROR_EXIT)
             return ERROR_EXIT;
     }
-    if (exec_flag_command(ac, av) == ERROR_EXIT)
+    if (exec_action(ac, av) == ERROR_EXIT)
         return ERROR_EXIT;
     return SUCCESS_EXIT;
 }

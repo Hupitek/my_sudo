@@ -5,7 +5,7 @@
 ## test Makefile
 ##
 
-CC	= 	 clang
+CC	= 	 gcc -g
 
 CFLAGS 	=	-Iinclude/
 
@@ -19,6 +19,7 @@ SRC 	=	src/my_sudo.c	\
 			src/data/get_sudoers_data.c	\
 			src/data/get_group_data.c	\
 			src/data/get_user.c	\
+			src/data/get_id_user.c	\
 			src/free/free_my_sudo.c	\
 			src/action/compare_pwd.c	\
 			src/action/incorrect_pwd.c	\
@@ -39,6 +40,7 @@ TEST_SRC	=	src/my_sudo.c	\
 				src/data/get_sudoers_data.c	\
 				src/data/get_group_data.c	\
 				src/data/get_user.c	\
+				src/data/get_id_user.c	\
 				src/free/free_my_sudo.c	\
 				src/action/compare_pwd.c	\
 				src/action/incorrect_pwd.c	\

@@ -6,6 +6,7 @@
 */
 
 #include <stdio.h>
+#include <unistd.h>
 #include "return_macro.h"
 #include "struct_my_sudo.h"
 #include "func_my_sudo.h"
@@ -19,6 +20,18 @@ void display_perm_error(char **av)
         my_putstr_error(": ");
     }
     my_putstr_error("Permission denied\n");
+}
+
+static
+int set_id(void)
+{
+    if (setuid(0) < 0)
+        return ERROR_EXIT;
+    if (setgid(0) < 0)
+        return ERROR_EXIT;
+    if (seteuid(0) < 0)
+        return ERROR_EXIT;
+    return SUCCESS_EXIT;
 }
 
 int no_flag(int ac, char **av, my_sudo_t *my_sudo)
@@ -37,6 +50,8 @@ int no_flag(int ac, char **av, my_sudo_t *my_sudo)
         if (incorrect_pwd(my_sudo) == ERROR_EXIT)
             return ERROR_EXIT;
     }
+    if (set_id() == ERROR_EXIT)
+        return ERROR_EXIT;
     if (exec_command(ac, av) == ERROR_EXIT)
         return ERROR_EXIT;
     return SUCCESS_EXIT;

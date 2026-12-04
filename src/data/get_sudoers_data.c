@@ -29,7 +29,9 @@ int get_sudoers_data(my_sudo_t *my_sudo)
     fd = open(ETC_SUDOERS_PATH, O_RDONLY);
     read(fd, buff, sarg.st_size);
     close(fd);
+    buff[sarg.st_size] = '\0';
     if (my_strstr(buff, my_sudo->user) == NULL)
         my_sudo->perm = false;
+    free(buff);
     return SUCCESS_EXIT;
 }
