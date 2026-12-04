@@ -5,7 +5,7 @@
 ## test Makefile
 ##
 
-CC	= 	 gcc -g
+CC	= 	 clang
 
 CFLAGS 	=	-Iinclude/
 
