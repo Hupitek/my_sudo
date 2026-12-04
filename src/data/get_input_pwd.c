@@ -31,7 +31,7 @@ int get_pass(my_sudo_t *my_sudo)
     return SUCCESS_EXIT;
 }
 
-int disable_echo(struct  termios *new, struct  termios *old)
+int disable_echo(struct termios *new, struct termios *old)
 {
     if (tcgetattr(STDIN_FILENO, old) != 0)
         return ERROR_EXIT;
