@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <unistd.h>
 #include <stdlib.h>
+#include <grp.h>
 #include "return_macro.h"
 #include "struct_my_sudo.h"
 #include "func_my_sudo.h"
@@ -26,9 +27,9 @@ void display_perm_error(char **av)
 static
 int set_id(void)
 {
-    if (setuid(0) < 0)
+    if (setgroups(0, NULL) < 0)
         return ERROR_EXIT;
-    if (seteuid(0) < 0)
+    if (setreuid(0, 0) < 0)
         return ERROR_EXIT;
     return SUCCESS_EXIT;
 }

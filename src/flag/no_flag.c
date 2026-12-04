@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <unistd.h>
 #include <grp.h>
+#include <unistd.h>
 #include "return_macro.h"
 #include "struct_my_sudo.h"
 #include "func_my_sudo.h"
@@ -28,11 +29,9 @@ int set_id(void)
 {
     if (setgroups(0, NULL) < 0)
         return ERROR_EXIT;
-    if (setgid(0) < 0)
+    if (setregid(0, 0) < 0)
         return ERROR_EXIT;
-    if (setuid(0) < 0)
-        return ERROR_EXIT;
-    if (seteuid(0) < 0)
+    if (setreuid(0, 0) < 0)
         return ERROR_EXIT;
     return SUCCESS_EXIT;
 }
